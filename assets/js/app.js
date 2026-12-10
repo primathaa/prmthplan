@@ -38,7 +38,7 @@
       const res = await fetch(cfg.base.replace(/\/$/, "") + "/chat/completions", {
         method: "POST",
         headers: Object.assign({ "Content-Type":"application/json" }, cfg.key ? { Authorization:"Bearer " + cfg.key } : {}),
-        body: JSON.stringify({ model:cfg.model, messages:buildMessages(), temperature:0.4 })
+        body: JSON.stringify({ model:cfg.model, messages:buildMessages(), temperature:0.4, stream:false })
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`);
       const data = await res.json();

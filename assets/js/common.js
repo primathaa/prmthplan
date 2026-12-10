@@ -72,9 +72,17 @@
     </div>`;
   }
 
+  let localAi = null;
+  async function loadLocalAi() {
+    try {
+      const r = await fetch("config.local.json", { cache: "no-store" });
+      if (r.ok) localAi = await r.json();
+    } catch (e) { /* file tidak ada saat di-deploy → pakai pengaturan browser */ }
+  }
   function getAi() {
-    try { return Object.assign({ base:"http://localhost:20128/v1", key:"", model:"claude-sonnet-4-5" }, JSON.parse(localStorage.getItem(LS_AI) || "{}")); }
-    catch { return { base:"http://localhost:20128/v1", key:"", model:"claude-sonnet-4-5" }; }
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(LS_AI) || "{}"); } catch (e) {}
+    return Object.assign({ base:"http://localhost:20128/v1", key:"", model:"prmth_pro" }, localAi || {}, saved);
   }
   function saveAi(cfg) { localStorage.setItem(LS_AI, JSON.stringify(cfg)); }
 
@@ -197,6 +205,7 @@
 
   window.App = { getLang, setLang, tr, applyI18n, renderHeader, renderFooter, getAi, saveAi, openSettings, toast, getResults, saveResult, findResult, markdown, copyText, loadAnalytics };
   document.addEventListener("DOMContentLoaded", () => {
+    loadLocalAi();
     renderHeader(); renderFooter(); applyI18n(); loadAnalytics();
     const langBtn = document.getElementById("lang-btn");
     if (langBtn) langBtn.addEventListener("click", () => setLang(getLang() === "id" ? "en" : "id"));

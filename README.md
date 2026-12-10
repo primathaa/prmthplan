@@ -19,7 +19,9 @@ python3 -m http.server 8080
 Buka `http://localhost:8080`.
 
 ## Mengatur 9Router
-Klik tombol **⚙** di header:
+Untuk pemakaian lokal, kunci & model sudah diisi di `config.local.json` (file ini **sengaja tidak masuk git / tidak di-deploy**). App membacanya otomatis saat halaman dibuka lewat `http.server`.
+
+Klik tombol **⚙** di header untuk mengubah/manual override:
 - **Base URL**: `http://localhost:20128/v1` (default, 9Router jalan lokal)
 - **API key**: kosongkan kalau 9Router lokal, isi kalau pakai tunnel/cloud
 - **Model**: misal `claude-sonnet-4-5`, `gpt-5`, `gemini-2.5-flash` (tersedia di 9Router-mu)

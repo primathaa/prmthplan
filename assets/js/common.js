@@ -1,0 +1,206 @@
+/* Shared runtime: i18n, chrome, AI settings, storage, tiny markdown renderer. */
+(function () {
+  const LS_LANG = "prmthplan.lang";
+  const LS_AI = "prmthplan.ai";
+  const LS_RESULTS = "prmthplan.results";
+
+  function getLang() { return localStorage.getItem(LS_LANG) || "id"; }
+  function setLang(lang) {
+    localStorage.setItem(LS_LANG, lang);
+    applyI18n();
+    window.dispatchEvent(new CustomEvent("i18n:change", { detail: { lang } }));
+  }
+  function tr(key) {
+    const entry = window.I18N[key];
+    if (!entry) return key;
+    const lang = getLang();
+    return entry[lang] || entry.id;
+  }
+  function applyI18n() {
+    document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = tr(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = tr(el.dataset.i18nPh); });
+    document.querySelectorAll("[data-i18n-title]").forEach(el => { el.title = tr(el.dataset.i18nTitle); });
+    document.documentElement.lang = getLang() === "id" ? "id" : "en";
+    const btn = document.getElementById("lang-btn");
+    if (btn) btn.textContent = getLang() === "id" ? "EN" : "ID";
+  }
+
+  const LINKS = [
+    ["explore.html", "nav.explore"], ["templates.html", "nav.templates"],
+    ["showcase.html", "nav.showcase"], ["galeri.html", "nav.gallery"],
+    ["tools.html", "nav.tools"], ["pricing.html", "nav.pricing"],
+    ["coaching.html", "nav.coaching"], ["consulting.html", "nav.consulting"],
+    ["support.html", "nav.support"]
+  ];
+  function renderHeader() {
+    const host = document.getElementById("site-header");
+    if (!host) return;
+    const here = location.pathname.split("/").pop() || "index.html";
+    host.innerHTML = `<div class="container">
+      <a class="brand" href="index.html" aria-label="PRMTH Plan — home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>prmthplan<small data-i18n="footer.by">PRMTH</small></span>
+      </a>
+      <button class="menu-btn" id="menu-btn" aria-label="${tr("header.menu")}" aria-expanded="false">☰</button>
+      <nav class="nav" id="main-nav" aria-label="Main navigation">
+        <a href="index.html" class="${here === "index.html" ? "active" : ""}" data-i18n="nav.home">Beranda</a>
+        ${LINKS.map(([href, key]) => `<a href="${href}" class="${here === href ? "active" : ""}" data-i18n="${key}">${tr(key)}</a>`).join("")}
+      </nav>
+      <div class="header-actions">
+        <button class="lang-btn" id="lang-btn" data-i18n-title="header.settings" title="Pengaturan AI" aria-label="Change language">EN</button>
+        <button class="icon-btn" id="settings-btn" aria-label="${tr("header.settings")}" title="${tr("header.settings")}">⚙</button>
+      </div>
+    </div>`;
+    document.getElementById("menu-btn").addEventListener("click", () => {
+      document.getElementById("main-nav").classList.toggle("open");
+    });
+  }
+  function renderFooter() {
+    const host = document.getElementById("site-footer");
+    if (!host) return;
+    host.innerHTML = `<div class="container">
+      <div class="foot-links">
+        ${LINKS.map(([href, key]) => `<a href="${href}" data-i18n="${key}">${tr(key)}</a>`).join("")}
+      </div>
+      <div class="foot">
+        <span data-i18n="footer.product">Product by</span>
+        <span class="avatar">P</span>
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" data-i18n="footer.by">PRMTH</a>
+        <span>·</span>
+        <a href="https://discord.com/invite/K66VSJnVTH" target="_blank" rel="noopener noreferrer">Discord</a>
+      </div>
+    </div>`;
+  }
+
+  function getAi() {
+    try { return Object.assign({ base:"http://localhost:20128/v1", key:"", model:"claude-sonnet-4-5" }, JSON.parse(localStorage.getItem(LS_AI) || "{}")); }
+    catch { return { base:"http://localhost:20128/v1", key:"", model:"claude-sonnet-4-5" }; }
+  }
+  function saveAi(cfg) { localStorage.setItem(LS_AI, JSON.stringify(cfg)); }
+
+  function openSettings() {
+    const cfg = getAi();
+    let dlg = document.getElementById("settings-dialog");
+    if (!dlg) {
+      dlg = document.createElement("dialog");
+      dlg.id = "settings-dialog";
+      dlg.innerHTML = `<div class="dialog-head"><h2 data-i18n="settings.title">Pengaturan 9Router</h2><button class="icon-btn" data-close aria-label="Close">×</button></div>
+        <div class="dialog-body">
+          <p class="hint" data-i18n="settings.hint">Default lokal: http://localhost:20128/v1</p>
+          <div class="field"><label data-i18n="settings.base">Base URL</label><input id="ai-base" /></div>
+          <div class="field"><label data-i18n="settings.key">API key</label><input id="ai-key" type="password" autocomplete="off" /></div>
+          <div class="field"><label data-i18n="settings.model">Model</label><input id="ai-model" /></div>
+          <div class="field"><label data-i18n="settings.sync">Sync codebase</label><textarea id="ai-context" placeholder="Paste kode / PRD…"></textarea><p class="hint" data-i18n="settings.sync.hint">Tempel kode/PRD…</p></div>
+        </div>
+        <div class="dialog-foot"><button class="btn" data-close data-i18n="common.cancel">Batal</button><button class="btn btn-primary" id="ai-save" data-i18n="settings.save">Simpan</button></div>`;
+      document.body.appendChild(dlg);
+      dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+      dlg.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => dlg.close()));
+      dlg.querySelector("#ai-save").addEventListener("click", () => {
+        saveAi({ base:dlg.querySelector("#ai-base").value.trim().replace(/\/$/,""), key:dlg.querySelector("#ai-key").value.trim(), model:dlg.querySelector("#ai-model").value.trim() });
+        localStorage.setItem("prmthplan.context", dlg.querySelector("#ai-context").value);
+        dlg.close(); toast(tr("common.copied"));
+      });
+    }
+    dlg.querySelector("#ai-base").value = cfg.base;
+    dlg.querySelector("#ai-key").value = cfg.key;
+    dlg.querySelector("#ai-model").value = cfg.model;
+    dlg.querySelector("#ai-context").value = localStorage.getItem("prmthplan.context") || "";
+    applyI18n(); dlg.showModal();
+  }
+
+  function toast(msg) {
+    document.querySelectorAll(".toast").forEach(t => t.remove());
+    const el = document.createElement("div");
+    el.className = "toast"; el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2600);
+  }
+
+  function getResults() {
+    try { return JSON.parse(localStorage.getItem(LS_RESULTS) || "[]"); } catch { return []; }
+  }
+  function saveResult(item) {
+    const all = getResults();
+    const idx = all.findIndex(r => r.id === item.id);
+    if (idx >= 0) all[idx] = item; else all.unshift(item);
+    localStorage.setItem(LS_RESULTS, JSON.stringify(all.slice(0, 50)));
+  }
+  function findResult(id) {
+    if (window.EXAMPLE_RESULT && id === window.EXAMPLE_RESULT.id) return window.EXAMPLE_RESULT;
+    if (window.EXAMPLE_DESIGN && id === window.EXAMPLE_DESIGN.id) return window.EXAMPLE_DESIGN;
+    return getResults().find(r => r.id === id) || null;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+  }
+  function inline(s) {
+    return escapeHtml(s)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/(^|\s)\*([^*]+)\*/g, "$1<em>$2</em>");
+  }
+  function markdown(src) {
+    if (!src) return "";
+    const lines = String(src).replace(/\r/g, "").split("\n");
+    let out = "", i = 0, inUl = false, inOl = false, inCode = false, codeLang = "";
+    const closeLists = () => { if (inUl) { out += "</ul>"; inUl = false; } if (inOl) { out += "</ol>"; inOl = false; } };
+    while (i < lines.length) {
+      const line = lines[i];
+      if (line.startsWith("```")) {
+        if (inCode) { out += "</code></pre>"; inCode = false; i++; continue; }
+        closeLists(); codeLang = line.slice(3).trim(); inCode = true;
+        out += `<pre><code class="lang-${escapeHtml(codeLang)}">`; i++; continue;
+      }
+      if (inCode) { out += escapeHtml(line) + "\n"; i++; continue; }
+      const h = line.match(/^(#{1,4})\s+(.*)$/);
+      if (h) { closeLists(); const n = h[1].length; out += `<h${n}>${inline(h[2])}</h${n}>`; i++; continue; }
+      if (/^---+$/.test(line.trim())) { closeLists(); out += "<hr>"; i++; continue; }
+      const ul = line.match(/^\s*[-*+]\s+(.*)$/);
+      if (ul) { if (inOl) { out += "</ol>"; inOl = false; } if (!inUl) { out += "<ul>"; inUl = true; } out += `<li>${inline(ul[1])}</li>`; i++; continue; }
+      const ol = line.match(/^\s*\d+[.)]\s+(.*)$/);
+      if (ol) { if (inUl) { out += "</ul>"; inUl = false; } if (!inOl) { out += "<ol>"; inOl = true; } out += `<li>${inline(ol[1])}</li>`; i++; continue; }
+      if (line.trim() === "") { closeLists(); i++; continue; }
+      closeLists();
+      out += `<p>${inline(line)}</p>`; i++;
+    }
+    closeLists(); if (inCode) out += "</code></pre>";
+    return out;
+  }
+
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch {
+      const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+      ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok;
+    }
+  }
+
+  function loadAnalytics() {
+    const cfg = window.ANALYTICS || {};
+    try {
+      if (cfg.ga4) {
+        const s = document.createElement("script"); s.async = 1; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(cfg.ga4); document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag("js", new Date()); window.gtag("config", cfg.ga4);
+      }
+      if (cfg.clarity) {
+        (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, "clarity", "script", cfg.clarity);
+      }
+      if (cfg.datafast) {
+        const s = document.createElement("script"); s.defer = 1; s.src = "https://datafa.st/js/script.js";
+        s.setAttribute("data-website-id", cfg.datafast); s.setAttribute("data-domain", location.hostname); document.head.appendChild(s);
+      }
+    } catch (e) { /* analytics must never break the page */ }
+  }
+
+  window.App = { getLang, setLang, tr, applyI18n, renderHeader, renderFooter, getAi, saveAi, openSettings, toast, getResults, saveResult, findResult, markdown, copyText, loadAnalytics };
+  document.addEventListener("DOMContentLoaded", () => {
+    renderHeader(); renderFooter(); applyI18n(); loadAnalytics();
+    const langBtn = document.getElementById("lang-btn");
+    if (langBtn) langBtn.addEventListener("click", () => setLang(getLang() === "id" ? "en" : "id"));
+    const settingsBtn = document.getElementById("settings-btn");
+    if (settingsBtn) settingsBtn.addEventListener("click", openSettings);
+  });
+})();

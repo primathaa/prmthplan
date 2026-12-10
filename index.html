@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PRMTH Plan — Bikin plan & desain pakai AI</title>
+  <meta name="description" content="Ceritakan ide aplikasimu, lalu dapatkan PRD, fitur, task untuk coding agent, dan desain halaman.">
+  <meta name="theme-color" content="#16587B">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/common.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1><span class="bolt" aria-hidden="true">◆</span><span data-i18n="hero.title">Mau bikin apa hari ini?</span></h1>
+        <p data-i18n="hero.sub">Ceritakan ide aplikasimu. Dapatkan PRD, fitur, task untuk coding agent, dan desain halaman.</p>
+
+        <div class="composer" id="composer">
+          <div class="tabs" role="tablist" aria-label="Mode">
+            <button class="tab" role="tab" data-mode="plan" aria-selected="true"><span>▤</span> <span data-i18n="mode.plan">Plan</span></button>
+            <button class="tab" role="tab" data-mode="design" aria-selected="false"><span>✎</span> <span data-i18n="mode.design">Desain</span></button>
+          </div>
+          <textarea id="message" rows="3" data-i18n-ph="hero.placeholder" placeholder="Ceritakan ide aplikasimu…" aria-label="Pesan"></textarea>
+          <div id="attachments" class="row" style="padding:0 12px"></div>
+          <p id="ai-error" class="hint hidden" style="padding:0 12px;color:var(--danger)"></p>
+          <div class="composer-bottom">
+            <button class="icon-btn" id="attach-btn" aria-label="Attach file" title="Attach file">＋</button>
+            <input type="file" id="file-input" class="hidden" multiple accept=".png,.jpg,.jpeg,.webp,.svg,.html,.htm,.md,.txt">
+            <button class="chip" id="template-btn" data-i18n="composer.template">Template</button>
+            <button class="send" id="send" aria-label="Kirim" title="Kirim" disabled>↑</button>
+          </div>
+        </div>
+        <div class="examples">
+          <span class="meta" data-i18n="composer.examples">Coba:</span>
+          <button data-prompt="Bikin aplikasi kasir kopi dengan fitur menu, keranjang, pembayaran QRIS, dan laporan harian." data-i18n="example.1">Aplikasi kasir kopi</button>
+          <button data-prompt="Bikin aplikasi booking barbershop dengan jadwal barber, pilih layanan, dan konfirmasi lewat WhatsApp." data-i18n="example.2">Booking barbershop</button>
+          <button data-prompt="Bikin toko online skincare dengan katalog produk, keranjang, ongkir, dan checkout." data-i18n="example.3">Toko online skincare</button>
+        </div>
+        <button class="link" id="sync-btn" style="border:0;background:none;cursor:pointer" data-i18n="composer.sync">Sudah punya aplikasi? Sync codebase</button>
+        <div><a class="demo-link" id="example-link" href="result.html?id=603c03f19cec" data-i18n="composer.example">Contoh hasil</a></div>
+
+        <nav aria-label="Jelajahi" style="margin-top:34px">
+          <div class="cards">
+            <a class="card" href="explore.html">
+              <div class="card-art"><svg viewBox="0 0 300 130" aria-hidden="true"><rect x="26" y="22" width="74" height="88" rx="10" fill="#16587B"/><rect x="108" y="22" width="74" height="88" rx="10" fill="#84B3CE"/><rect x="190" y="22" width="84" height="88" rx="10" fill="#F5EEDD" stroke="#16587B"/><circle cx="63" cy="52" r="9" fill="#F5EEDD"/><circle cx="145" cy="52" r="9" fill="#16587B"/><rect x="206" y="46" width="52" height="7" rx="3" fill="#16587B"/><rect x="206" y="62" width="40" height="7" rx="3" fill="#84B3CE"/></svg><span class="tag" data-i18n="home.card1.badge">Baru</span></div>
+              <div class="card-body"><h3 data-i18n="home.card1.title">Template & Showcase</h3><p data-i18n="home.card1.desc">Aplikasi siap pakai dan hasil buatan AI</p></div>
+            </a>
+            <a class="card" href="https://andalai.id/?utm_source=prmthplan" target="_blank" rel="noopener noreferrer">
+              <div class="card-art"><svg viewBox="0 0 300 130" aria-hidden="true"><rect x="40" y="28" width="220" height="74" rx="12" fill="#16587B"/><circle cx="70" cy="52" r="9" fill="#F5EEDD"/><rect x="90" y="46" width="130" height="7" rx="3" fill="#84B3CE"/><rect x="90" y="62" width="96" height="7" rx="3" fill="#F5EEDD" opacity=".7"/><rect x="90" y="78" width="70" height="7" rx="3" fill="#F5EEDD" opacity=".45"/></svg></div>
+              <div class="card-body"><h3 data-i18n="home.card2.title">AndalAI</h3><p data-i18n="home.card2.desc">Ngobrol dan bikin PRD dengan GPT, Claude, Gemini, dan lainnya <span data-i18n="home.card2.note">(buka di tab baru)</span></p></div>
+            </a>
+            <a class="card" href="galeri.html">
+              <div class="card-art"><svg viewBox="0 0 300 130" aria-hidden="true"><rect x="30" y="24" width="240" height="84" rx="10" fill="#F5EEDD" stroke="#16587B"/><circle cx="52" cy="42" r="5" fill="#16587B"/><circle cx="70" cy="42" r="5" fill="#84B3CE"/><circle cx="88" cy="42" r="5" fill="#84B3CE"/><rect x="46" y="60" width="86" height="34" rx="6" fill="#84B3CE"/><rect x="144" y="60" width="110" height="14" rx="5" fill="#16587B" opacity=".8"/><rect x="144" y="80" width="80" height="14" rx="5" fill="#16587B" opacity=".4"/></svg></div>
+              <div class="card-body"><h3 data-i18n="home.card3.title">Galeri</h3><p data-i18n="home.card3.desc">Website dan template yang dibuat orang lain</p></div>
+            </a>
+          </div>
+        </nav>
+
+        <section class="section" aria-labelledby="gallery-title">
+          <h2 id="gallery-title" class="section-title" data-i18n="home.gallery">Apa yang orang lain buat</h2>
+          <div class="grid" style="margin-top:20px">
+            <a class="file-card" href="result.html?id=603c03f19cec"><img src="assets/images/og-image.png" alt=""><div class="body"><h3>Booking Barbershop</h3><p class="meta">PRD · contoh hasil</p></div></a>
+            <a class="file-card" href="result.html?id=contoh-desain"><img src="assets/images/saas-cover.png" alt=""><div class="body"><h3>Kasir Kopi</h3><p class="meta">Desain · contoh hasil</p></div></a>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="mine-title">
+          <h2 id="mine-title" class="section-title" data-i18n="home.mine">Hasil buatanmu</h2>
+          <div id="my-results" style="margin-top:20px"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

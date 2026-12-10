@@ -26,7 +26,7 @@
   }
 
   const LINKS = [
-    ["explore.html", "nav.explore"], ["templates.html", "nav.templates"],
+    ["explore.html", "nav.explore"], ["andalai.html", "chat.title"], ["templates.html", "nav.templates"],
     ["showcase.html", "nav.showcase"], ["galeri.html", "nav.gallery"],
     ["tools.html", "nav.tools"], ["pricing.html", "nav.pricing"],
     ["coaching.html", "nav.coaching"], ["consulting.html", "nav.consulting"],

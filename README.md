@@ -11,6 +11,13 @@ Web pribadi (tanpa login) untuk bikin PRD & desain pakai AI lewat **9Router** (e
 - Contoh hasil bawaan: `result.html?id=603c03f19cec` dan `result.html?id=contoh-desain`
 - Template berbayar (Saas Template) & screenshot iconya sudah disalin ke `assets/images`
 
+## AndalAI (`andalai.html`)
+Clone dari andalai.id: chat multi-model dengan jawaban berdampingan.
+- Model diambil langsung dari `GET /v1/models` 9Router; default: `prmth_pro`, `prmth_plus`, `prmth_ultra` (bisa diganti lewat tombol **Pilih model**, maks. 3 model).
+- Satu pertanyaan dikirim paralel ke semua model terpilih lewat `/v1/chat/completions` (`stream:false`).
+- Riwayat chat, skill prompt (ringkas/terjemahkan/PRD/debug/kode), dan hapus riwayat tersimpan di browser.
+- Memakai kunci & Base URL yang sama dari `config.local.json` / tombol ⚙.
+
 ## Menjalankan lokal
 ```sh
 cd /home/primatha/youragen/buatwebpakeai

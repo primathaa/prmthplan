@@ -97,7 +97,7 @@
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(LS_AI) || "{}"); } catch (e) {}
     const cfg = Object.assign(
-      { provider:"agnes", base:"https://api.agnes.ai/v1", key:"", model:"agnes-3.0-flash" },
+      { provider:"agnes", base:"https://api.agnes-ai.com/api/v1", key:"", model:"agnes-3.0-flash" },
       localAi || {}, saved
     );
     if (!saved.provider && !(localAi && localAi.provider)) {
@@ -138,7 +138,7 @@
       dlg.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => dlg.close()));
       const presets = {
         "9router": { base:"http://localhost:20128/v1", model:"prmth_pro" },
-        "agnes":   { base:"https://api.agnes.ai/v1", model:"agnes-3.0-flash" }
+        "agnes":   { base:"https://api.agnes-ai.com/api/v1", model:"agnes-3.0-flash" }
       };
       dlg.querySelector("#ai-provider").addEventListener("change", e => {
         const p = presets[e.target.value];

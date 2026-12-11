@@ -39,14 +39,14 @@ Saat di-deploy ke GitHub Pages, browser tidak bisa mengakses `localhost`, jadi i
 
 ## Pakai API Agnes langsung (tanpa 9Router)
 Di web yang sudah di-deploy (atau lokal), buka tombol **⚙**:
-1. **Provider**: pilih **Agnes AI** (base URL & model terisi otomatis)
+1. **Provider**: pilih **Agnes AI** (base URL `https://api.agnes-ai.com/api/v1` & model terisi otomatis)
 2. **API key**: tempel key Agnes (`sk-…`)
 3. **Model**: sesuaikan kalau perlu, misal `agnes-3.0-flash`
 4. Klik **Simpan**
 
 Kunci tersimpan di `localStorage` browser perangkat itu, tidak masuk repo dan tidak ikut ke GitHub. Mode AndalAI memakai model Agnes sebagai default saat provider = Agnes.
 
-Catatan: kalau browser menolak permintaan karena **CORS**, API Agnes harus diakses lewat proxy/tunnel atau dijalankan lokal. Cek Console browser untuk pesan CORS.
+Endpoint `api.agnes-ai.com` sudah mengizinkan CORS dari `primathaa.github.io`. Kalau **Test koneksi** balas `401 Login expired`, berarti key Agnes-nya sudah kedaluwarsa atau bukan API key yang valid. Buat key baru di dashboard Agnes. Kalau tetap `Failed to fetch`, cek Console browser.
 
 ## Deploy GitHub Pages
 1. Buat repo kosong di GitHub, lalu:

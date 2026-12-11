@@ -113,7 +113,7 @@ window.I18N = {
   "settings.base":   { id: "Base URL (OpenAI-compatible)", en: "Base URL (OpenAI-compatible)" },
   "settings.key":    { id: "API key (opsional untuk 9Router lokal)", en: "API key (optional for local 9Router)" },
   "settings.model":  { id: "Model", en: "Model" },
-  "settings.hint":   { id: "Default: Agnes AI langsung. Opsi 9Router lokal: http://localhost:20128/v1. Kunci disimpan hanya di browser ini.", en: "Default: direct Agnes AI. Local 9Router option: http://localhost:20128/v1. The key is stored only in this browser." },
+  "settings.hint":   { id: "Default: Agnes AI langsung di https://api.agnes-ai.com/api/v1. Opsi 9Router lokal: http://localhost:20128/v1. Kunci disimpan hanya di browser ini.", en: "Default: direct Agnes AI at https://api.agnes-ai.com/api/v1. Local 9Router option: http://localhost:20128/v1. The key is stored only in this browser." },
   "settings.save":   { id: "Simpan", en: "Save" },
   "settings.sync":   { id: "Sync codebase", en: "Sync codebase" },
   "settings.sync.hint":{ id: "Tempel kode/PRD yang sudah ada supaya AI pakai sebagai konteks.", en: "Paste existing code/PRD so the AI uses it as context." },

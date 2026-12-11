@@ -96,7 +96,7 @@
   function getAi() {
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(LS_AI) || "{}"); } catch (e) {}
-    return Object.assign({ base:"http://localhost:20128/v1", key:"", model:"prmth_pro" }, localAi || {}, saved);
+    return Object.assign({ provider:"9router", base:"http://localhost:20128/v1", key:"", model:"prmth_pro" }, localAi || {}, saved);
   }
   function saveAi(cfg) { localStorage.setItem(LS_AI, JSON.stringify(cfg)); }
 
@@ -109,21 +109,38 @@
       dlg.innerHTML = `<div class="dialog-head"><h2 data-i18n="settings.title">Pengaturan 9Router</h2><button class="icon-btn" data-close aria-label="Close">×</button></div>
         <div class="dialog-body">
           <p class="hint" data-i18n="settings.hint">Default lokal: http://localhost:20128/v1</p>
+          <div class="field"><label data-i18n="settings.provider">Provider</label>
+            <select id="ai-provider">
+              <option value="9router" data-i18n="settings.p.9router">9Router (lokal)</option>
+              <option value="agnes" data-i18n="settings.p.agnes">Agnes AI</option>
+              <option value="custom" data-i18n="settings.p.custom">Custom (OpenAI-compatible)</option>
+            </select>
+          </div>
           <div class="field"><label data-i18n="settings.base">Base URL</label><input id="ai-base" /></div>
           <div class="field"><label data-i18n="settings.key">API key</label><input id="ai-key" type="password" autocomplete="off" /></div>
           <div class="field"><label data-i18n="settings.model">Model</label><input id="ai-model" /></div>
+          <p class="hint" data-i18n="settings.cors">Kalau browser menolak CORS, pakai proxy/tunnel atau jalankan lokal.</p>
           <div class="field"><label data-i18n="settings.sync">Sync codebase</label><textarea id="ai-context" placeholder="Paste kode / PRD…"></textarea><p class="hint" data-i18n="settings.sync.hint">Tempel kode/PRD…</p></div>
         </div>
         <div class="dialog-foot"><button class="btn" data-close data-i18n="common.cancel">Batal</button><button class="btn btn-primary" id="ai-save" data-i18n="settings.save">Simpan</button></div>`;
       document.body.appendChild(dlg);
       dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
       dlg.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => dlg.close()));
+      const presets = {
+        "9router": { base:"http://localhost:20128/v1", model:"prmth_pro" },
+        "agnes":   { base:"https://api.agnes.ai/v1", model:"agnes-3.0-flash" }
+      };
+      dlg.querySelector("#ai-provider").addEventListener("change", e => {
+        const p = presets[e.target.value];
+        if (p) { dlg.querySelector("#ai-base").value = p.base; dlg.querySelector("#ai-model").value = p.model; }
+      });
       dlg.querySelector("#ai-save").addEventListener("click", () => {
-        saveAi({ base:dlg.querySelector("#ai-base").value.trim().replace(/\/$/,""), key:dlg.querySelector("#ai-key").value.trim(), model:dlg.querySelector("#ai-model").value.trim() });
+        saveAi({ provider:dlg.querySelector("#ai-provider").value, base:dlg.querySelector("#ai-base").value.trim().replace(/\/$/,""), key:dlg.querySelector("#ai-key").value.trim(), model:dlg.querySelector("#ai-model").value.trim() });
         localStorage.setItem("prmthplan.context", dlg.querySelector("#ai-context").value);
         dlg.close(); toast(tr("common.copied"));
       });
     }
+    dlg.querySelector("#ai-provider").value = ["9router","agnes","custom"].includes(cfg.provider) ? cfg.provider : "custom";
     dlg.querySelector("#ai-base").value = cfg.base;
     dlg.querySelector("#ai-key").value = cfg.key;
     dlg.querySelector("#ai-model").value = cfg.model;

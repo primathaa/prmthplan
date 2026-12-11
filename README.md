@@ -37,6 +37,17 @@ Klik tombol **⚙** di header untuk mengubah/manual override:
 
 Saat di-deploy ke GitHub Pages, browser tidak bisa mengakses `localhost`, jadi isi Base URL dengan **tunnel / Cloudflare edge URL** 9Router-mu.
 
+## Pakai API Agnes langsung (tanpa 9Router)
+Di web yang sudah di-deploy (atau lokal), buka tombol **⚙**:
+1. **Provider**: pilih **Agnes AI** (base URL & model terisi otomatis)
+2. **API key**: tempel key Agnes (`sk-…`)
+3. **Model**: sesuaikan kalau perlu, misal `agnes-3.0-flash`
+4. Klik **Simpan**
+
+Kunci tersimpan di `localStorage` browser perangkat itu, tidak masuk repo dan tidak ikut ke GitHub. Mode AndalAI memakai model Agnes sebagai default saat provider = Agnes.
+
+Catatan: kalau browser menolak permintaan karena **CORS**, API Agnes harus diakses lewat proxy/tunnel atau dijalankan lokal. Cek Console browser untuk pesan CORS.
+
 ## Deploy GitHub Pages
 1. Buat repo kosong di GitHub, lalu:
    ```sh

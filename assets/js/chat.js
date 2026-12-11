@@ -3,6 +3,8 @@
   const LS_CHATS = "prmthplan.chats";
   const LS_PICK = "prmthplan.chatModels";
   const DEFAULTS = ["prmth_pro", "prmth_plus", "prmth_ultra"];
+  const AGNES_DEFAULTS = ["agnes-3.0-flash", "agnes-2.5-pro", "agnes-2.5-flash"];
+  const defaultModels = () => App.getAi().provider === "agnes" ? AGNES_DEFAULTS : DEFAULTS;
   const SKILLS = [
     ["", "chat.skill.none"], ["summary", "chat.skill.summary"], ["translate", "chat.skill.translate"],
     ["prd", "chat.skill.prd"], ["debug", "chat.skill.debug"], ["code", "chat.skill.code"]
@@ -28,7 +30,7 @@
   function save() { localStorage.setItem(LS_CHATS, JSON.stringify(chats.slice(0, 40))); }
   function savePick() { localStorage.setItem(LS_PICK, JSON.stringify(picked)); }
   function activeModels() {
-    if (!picked.length) picked = DEFAULTS.filter(m => !models.length || models.includes(m));
+    if (!picked.length) picked = defaultModels().filter(m => !models.length || models.includes(m));
     return picked.slice(0, 3);
   }
 
@@ -127,7 +129,7 @@
       models = (d.data || []).map(m => m.id).filter(Boolean);
     } catch { models = []; }
     modelsLoading = false;
-    if (!picked.length) picked = DEFAULTS.filter(m => !models.length || models.includes(m));
+    if (!picked.length) picked = defaultModels().filter(m => !models.length || models.includes(m));
     renderModelBar(); renderTopModels();
   }
 
@@ -147,7 +149,7 @@
         dlg.close();
       });
     }
-    const list = models.length ? models : DEFAULTS;
+    const list = models.length ? models : defaultModels();
     const sel = new Set(activeModels());
     dlg.querySelector("#model-list").innerHTML = list.map(m =>
       `<label class="model-opt"><input type="checkbox" value="${esc(m)}" ${sel.has(m) ? "checked" : ""}><span>${esc(m)}</span></label>`).join("");

@@ -129,9 +129,10 @@
           <div class="field"><label data-i18n="settings.key">API key</label><input id="ai-key" type="password" autocomplete="off" /></div>
           <div class="field"><label data-i18n="settings.model">Model</label><input id="ai-model" /></div>
           <p class="hint" data-i18n="settings.cors">Kalau browser menolak CORS, pakai proxy/tunnel atau jalankan lokal.</p>
+          <p class="hint" id="ai-test-result" style="margin-top:10px"></p>
           <div class="field"><label data-i18n="settings.sync">Sync codebase</label><textarea id="ai-context" placeholder="Paste kode / PRD…"></textarea><p class="hint" data-i18n="settings.sync.hint">Tempel kode/PRD…</p></div>
         </div>
-        <div class="dialog-foot"><button class="btn" data-close data-i18n="common.cancel">Batal</button><button class="btn btn-primary" id="ai-save" data-i18n="settings.save">Simpan</button></div>`;
+        <div class="dialog-foot"><button class="btn" id="ai-test" data-i18n="settings.test">Test koneksi</button><button class="btn" data-close data-i18n="common.cancel">Batal</button><button class="btn btn-primary" id="ai-save" data-i18n="settings.save">Simpan</button></div>`;
       document.body.appendChild(dlg);
       dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
       dlg.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => dlg.close()));
@@ -142,6 +143,24 @@
       dlg.querySelector("#ai-provider").addEventListener("change", e => {
         const p = presets[e.target.value];
         if (p) { dlg.querySelector("#ai-base").value = p.base; dlg.querySelector("#ai-model").value = p.model; }
+      });
+      dlg.querySelector("#ai-test").addEventListener("click", async () => {
+        const out = dlg.querySelector("#ai-test-result");
+        const base = dlg.querySelector("#ai-base").value.trim().replace(/\/$/, "");
+        const key = dlg.querySelector("#ai-key").value.trim();
+        out.textContent = tr("common.loading");
+        try {
+          const model = dlg.querySelector("#ai-model").value.trim();
+          const r = await fetch(base + "/chat/completions", {
+            method:"POST",
+            headers:Object.assign({ "Content-Type":"application/json" }, key ? { Authorization:"Bearer " + key } : {}),
+            body:JSON.stringify({ model, messages:[{ role:"user", content:"Balas persis: OK" }], stream:false })
+          });
+          const text = await r.text();
+          if (!r.ok) throw new Error("HTTP " + r.status + " " + text.slice(0, 200));
+          const d = JSON.parse(text);
+          out.textContent = tr("settings.test.ok") + " " + String(d.choices?.[0]?.message?.content || "").slice(0, 60);
+        } catch (e) { out.textContent = tr("settings.test.fail") + " " + e.message; }
       });
       dlg.querySelector("#ai-save").addEventListener("click", () => {
         saveAi({ provider:dlg.querySelector("#ai-provider").value, base:dlg.querySelector("#ai-base").value.trim().replace(/\/$/,""), key:dlg.querySelector("#ai-key").value.trim(), model:dlg.querySelector("#ai-model").value.trim() });

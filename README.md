@@ -6,8 +6,9 @@ Web pribadi (tanpa login) untuk bikin PRD & desain pakai AI lewat **9Router** (e
 - Composer **Plan** / **Desain** → call 9Router → hasil disimpan di `localStorage`, halaman `result.html?id=…`
 - Lampirkan file (`.md`, `.txt`, `.html`, `.svg`, gambar) dan template sebagai konteks
 - "Sync codebase" (tempel kode/PRD lama) lewat tombol ⚙ / pengaturan AI
-- Halaman: beranda, jelajahi, template + detail, showcase, galeri, AI tools, harga, coaching, consulting, support
-- Toggle bahasa **ID / EN** di header (semua label & teks halaman ikut berganti)
+- Halaman: beranda, jelajahi, AndalAI, template + detail, showcase, galeri, AI tools (semua gratis — tanpa halaman harga/coaching/konsultasi/bantuan)
+- Toggle bahasa **ID / EN** dan toggle **dark mode** di header
+- Mode Plan memakai alur kerja `@prompt-engineer`; mode Desain memakai panduan `@ui-ux-pro-max` + `@antislop-ui`
 - Contoh hasil bawaan: `result.html?id=603c03f19cec` dan `result.html?id=contoh-desain`
 - Template berbayar (Saas Template) & screenshot iconya sudah disalin ke `assets/images`
 
@@ -58,5 +59,4 @@ Kosongkan untuk mematikan. Jangan pakai ID analytics milik situs asli.
 
 ## Catatan
 - Tidak ada backend / database / login — semua hasil tersimpan di browser masing-masing. Tautan `result.html?id=…` hanya terbaca di perangkat yang sama.
-- Email support di `support.html` masih placeholder: ganti `support@prmthplan.id` sesuai kebutuhan.
 - Butuh bantuan dark mode? CSS sudah siap token, tinggal tambah `prefers-color-scheme` bila diperlukan.

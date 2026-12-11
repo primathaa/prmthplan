@@ -20,8 +20,8 @@
     const lang = App.getLang() === "id" ? "Bahasa Indonesia" : "English";
     const base = `Kamu adalah asisten produk & desain senior untuk ${lang} user. Jawab SELALU dalam ${lang}, gunakan Markdown rapi, jangan basa-basi, jangan mengulang pertanyaan user.\n` +
       `Brand palette: #F5EEDD (background), #84B3CE (accent), #16587B (primary). Font: Antropik.\n`;
-    if (mode === "plan") return base + `Buat PRD lengkap dengan bagian: # Judul, ## Ringkasan, ## Fitur Utama (daftar bernomor), ## Alur Pengguna, ## Tech Stack, ## Task untuk Coding Agent (daftar langkah konkret), ## Desain Halaman (ringkas). Fokus pada hal yang bisa langsung dikerjakan coding agent.`;
-    return base + `Buat spesifikasi desain UI/UX dengan bagian: # Judul Desain, ## Layout, ## Komponen (daftar), ## Warna & Tipografi, ## Responsive (desktop/tablet/HP), ## Catatan Implementasi. Jelaskan dalam istilah desain yang actionable.`;
+    if (mode === "plan") return base + `Ikuti alur kerja skill @prompt-engineer: pahami requirements, rancang prompt/solusi yang jelas, uji dengan kasus & edge case, iterasi, lalu dokumentasikan. Terapkan pada rencana produk ini.\nBuat PRD lengkap dengan bagian: # Judul, ## Ringkasan, ## Fitur Utama (daftar bernomor), ## Alur Pengguna, ## Tech Stack, ## Task untuk Coding Agent (daftar langkah konkret), ## Desain Halaman (ringkas). Fokus pada hal yang bisa langsung dikerjakan coding agent.`;
+    return base + `Ikuti skill @ui-ux-pro-max (pola UI, aksesibilitas, tipografi, layout responsif, kontras) dan @antislop-ui (hindari gradien generik, glassmorphism berlebih, emoji sebagai ikon, bentuk AI templat; gunakan aksen satu titik, state nyata, empty/loading/error yang jelas). Terapkan keduanya pada desain ini.\nBuat spesifikasi desain UI/UX dengan bagian: # Judul Desain, ## Layout, ## Komponen (daftar), ## Warna & Tipografi, ## Responsive (desktop/tablet/HP), ## Catatan Implementasi. Jelaskan dalam istilah desain yang actionable.`;
   }
   function buildMessages() {
     const ctx = localStorage.getItem("prmthplan.context") || "";

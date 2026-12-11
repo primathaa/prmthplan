@@ -3,6 +3,9 @@
   const LS_LANG = "prmthplan.lang";
   const LS_AI = "prmthplan.ai";
   const LS_RESULTS = "prmthplan.results";
+  const LS_THEME = "prmthplan.theme";
+  const MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>';
+  const SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 
   function getLang() { return localStorage.getItem(LS_LANG) || "id"; }
   function setLang(lang) {
@@ -28,9 +31,7 @@
   const LINKS = [
     ["explore.html", "nav.explore"], ["andalai.html", "chat.title"], ["templates.html", "nav.templates"],
     ["showcase.html", "nav.showcase"], ["galeri.html", "nav.gallery"],
-    ["tools.html", "nav.tools"], ["pricing.html", "nav.pricing"],
-    ["coaching.html", "nav.coaching"], ["consulting.html", "nav.consulting"],
-    ["support.html", "nav.support"]
+    ["tools.html", "nav.tools"]
   ];
   function renderHeader() {
     const host = document.getElementById("site-header");
@@ -48,6 +49,7 @@
       </nav>
       <div class="header-actions">
         <button class="lang-btn" id="lang-btn" data-i18n-title="header.settings" title="Pengaturan AI" aria-label="Change language">EN</button>
+        <button class="lang-btn" id="theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode">${MOON}</button>
         <button class="icon-btn" id="settings-btn" aria-label="${tr("header.settings")}" title="${tr("header.settings")}">⚙</button>
       </div>
     </div>`;
@@ -78,6 +80,18 @@
       const r = await fetch("config.local.json", { cache: "no-store" });
       if (r.ok) localAi = await r.json();
     } catch (e) { /* file tidak ada saat di-deploy → pakai pengaturan browser */ }
+  }
+  function applyTheme() {
+    const saved = localStorage.getItem(LS_THEME);
+    const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.classList.toggle("dark", dark);
+    const btn = document.getElementById("theme-btn");
+    if (btn) { btn.innerHTML = dark ? SUN : MOON; btn.setAttribute("aria-label", dark ? "Light mode" : "Dark mode"); btn.title = dark ? "Light mode" : "Dark mode"; }
+  }
+  function toggleTheme() {
+    const isDark = document.documentElement.classList.contains("dark");
+    localStorage.setItem(LS_THEME, isDark ? "light" : "dark");
+    applyTheme();
   }
   function getAi() {
     let saved = {};
@@ -206,10 +220,12 @@
   window.App = { getLang, setLang, tr, applyI18n, renderHeader, renderFooter, getAi, saveAi, openSettings, toast, getResults, saveResult, findResult, markdown, copyText, loadAnalytics };
   document.addEventListener("DOMContentLoaded", () => {
     loadLocalAi();
-    renderHeader(); renderFooter(); applyI18n(); loadAnalytics();
+    renderHeader(); renderFooter(); applyI18n(); applyTheme(); loadAnalytics();
     const langBtn = document.getElementById("lang-btn");
     if (langBtn) langBtn.addEventListener("click", () => setLang(getLang() === "id" ? "en" : "id"));
     const settingsBtn = document.getElementById("settings-btn");
     if (settingsBtn) settingsBtn.addEventListener("click", openSettings);
+    const themeBtn = document.getElementById("theme-btn");
+    if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
   });
 })();

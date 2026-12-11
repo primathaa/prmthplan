@@ -96,7 +96,16 @@
   function getAi() {
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(LS_AI) || "{}"); } catch (e) {}
-    return Object.assign({ provider:"9router", base:"http://localhost:20128/v1", key:"", model:"prmth_pro" }, localAi || {}, saved);
+    const cfg = Object.assign(
+      { provider:"agnes", base:"https://api.agnes.ai/v1", key:"", model:"agnes-3.0-flash" },
+      localAi || {}, saved
+    );
+    if (!saved.provider && !(localAi && localAi.provider)) {
+      if (/20128/.test(cfg.base)) cfg.provider = "9router";
+      else if (/agnes/.test(cfg.base)) cfg.provider = "agnes";
+      else cfg.provider = "custom";
+    }
+    return cfg;
   }
   function saveAi(cfg) { localStorage.setItem(LS_AI, JSON.stringify(cfg)); }
 

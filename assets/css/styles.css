@@ -310,3 +310,80 @@ html.dark .provider-status.is-error{background:rgba(255,138,107,.14);color:var(-
 html.dark .status-chip[data-status="done"],html.dark .status-chip[data-status="found"]{background:rgba(132,179,206,.18);color:var(--venice-deep)}
 html.dark .chat-page.is-empty .chat-composer{background:transparent}
 html.dark .welcome-mark{border-color:var(--line)}
+
+/* ---- Astryx alignment: semantic tokens, frame budgets, component scale ---- */
+:root,html.dark{
+  --merino:var(--color-background-body); --paper:var(--color-background-body);
+  --brand:var(--color-accent); --rock:var(--color-accent-secondary);
+  --venice:var(--color-accent); --venice-deep:var(--color-accent-hover);
+  --ink:var(--color-text-primary); --muted:var(--color-text-secondary);
+  --line:var(--color-border); --surface:var(--color-background-surface);
+  --surface-2:var(--color-background-muted); --bg:var(--color-background-body);
+  --accent-soft:var(--color-accent-muted); --danger:var(--color-error);
+  --radius:var(--radius-container); --radius-sm:var(--radius-element);
+  --header-h:var(--frame-header-height); --shadow:var(--shadow-med);
+}
+a,button,select,summary,[role="button"],label{cursor:pointer}
+body{font-size:var(--font-size-base);line-height:var(--line-height-body)}
+h1,h2,h3,h4,.display{font-family:var(--font-family-heading);line-height:var(--line-height-heading)}
+:focus-visible{outline:2px solid var(--color-focus-ring);outline-offset:2px;box-shadow:var(--shadow-inset-selected)}
+
+/* Flat surfaces, no glass, no decorative glow */
+.site-header,.chat-topbar,html.dark .site-header,html.dark .chat-topbar{background:var(--color-background-surface);backdrop-filter:none}
+.hero{background:var(--color-background-body)}
+.card-art{background:var(--color-background-muted)}
+.composer{border-radius:var(--radius-page);box-shadow:var(--shadow-low);padding:var(--spacing-6)}
+
+/* Controls: element radius, tokenized states */
+.btn,.lang-btn,.menu-btn,.icon-btn,.chat-icon-btn,.field input,.field select,.field textarea,
+.chat-composer textarea,.composer textarea,.chat-composer .send,.send,#skill-select{
+  border-radius:var(--radius-element);
+  transition:background-color var(--duration-fast) ease,border-color var(--duration-fast) ease,box-shadow var(--duration-fast) ease;
+}
+.btn-primary,.send{background:var(--color-accent);color:var(--color-on-accent)}
+.btn-primary:hover:not(:disabled),.send:hover:not(:disabled){background:var(--color-accent-hover)}
+.btn:hover,.lang-btn:hover,.icon-btn:hover{background:var(--color-accent-muted)}
+.field input:focus,.field textarea:focus,.field select:focus,
+.chat-composer textarea:focus,.composer textarea:focus{border-color:var(--color-focus-ring);box-shadow:var(--shadow-inset-selected)}
+.chip,.tags span,.tag,.status-chip{background:var(--color-accent-muted);color:var(--color-text-accent)}
+
+/* Cards are for widgets, not list rows. Flat by default, lift only on hover. */
+.card,.file-card,.trace-card,.answer-card{border-radius:var(--radius-container);box-shadow:none;border:1px solid var(--color-border)}
+.card:hover{box-shadow:var(--shadow-low);transform:none}
+.answer-head,.trace-table th{background:var(--color-background-muted)}
+.empty{border-radius:var(--radius-container)}
+.model-opt,.provider-card,.trace-cmd{background:var(--color-background-muted)}
+.model-opt.active,.provider-card.active{border-color:var(--color-accent);box-shadow:var(--shadow-inset-selected)}
+dialog{border-radius:var(--radius-container);box-shadow:var(--shadow-high)}
+dialog::backdrop{backdrop-filter:none;background:light-dark(rgba(1,18,40,.5),rgba(0,0,0,.66))}
+
+/* Frame-first workspace: 260px side nav, content flex, tokenized rows */
+.chat-sidebar{width:var(--frame-sidenav-width);background:var(--color-background-muted);border-right:1px solid var(--color-border)}
+.chat-topbar{border-bottom:1px solid var(--color-border)}
+.chat-item{min-height:var(--spacing-10);border-radius:var(--radius-inner)}
+.chat-item.active{background:var(--color-background-surface);box-shadow:var(--shadow-inset-selected)}
+.chat-welcome h1{font-size:var(--font-size-3xl)}
+.chat-composer{box-shadow:var(--shadow-low);border-top:1px solid var(--color-border)}
+.chat-page.is-empty .chat-composer{box-shadow:none}
+.answer-card .answer-body{font-size:var(--font-size-sm)}
+.trace-panel{padding:var(--spacing-6);border-radius:var(--radius-container)}
+.trace-table-wrap{border-radius:var(--radius-container)}
+
+/* Status uses semantic colors only when it reflects a real state */
+.status.is-ok,.status-chip[data-status="done"],.status-chip[data-status="found"]{color:var(--color-success)}
+.status.is-error,.error-text{color:var(--color-error)!important}
+.provider-status.is-ok{color:var(--color-success);background:var(--color-success-muted)}
+.provider-status.is-error{color:var(--color-error);background:var(--color-error-muted)}
+
+/* Motion respects user preference */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+@media(max-width:900px){.chat-sidebar{width:min(300px,86vw)}}
+@media(max-width:520px){
+  .brand{font-size:16px;gap:6px}
+  .brand small{display:none}
+  .header-actions{gap:4px;margin-left:2px}
+  .lang-btn{padding:6px 8px;font-size:13px}
+  .site-header .container{gap:8px}
+}

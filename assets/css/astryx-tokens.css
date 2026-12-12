@@ -1,0 +1,86 @@
+/* Astryx design tokens · mapped to PRMTH Plan palette.
+   Semantic names follow @astryxdesign/core; values use CSS light-dark() so the
+   existing dark-mode toggle only needs to switch color-scheme. */
+:root {
+  color-scheme: light;
+
+  /* Color — semantic */
+  --color-accent: light-dark(#16587B, #84B3CE);
+  --color-accent-hover: light-dark(#0E3A57, #BBD6E7);
+  --color-accent-muted: light-dark(rgba(132, 179, 206, .18), rgba(132, 179, 206, .16));
+  --color-accent-secondary: #84B3CE;
+  --color-on-accent: light-dark(#F5EEDD, #0E1F2E);
+  --color-background-body: light-dark(#F5EEDD, #0E1F2E);
+  --color-background-surface: light-dark(#FFFDF9, #142C3E);
+  --color-background-card: light-dark(#FFFDF9, #142C3E);
+  --color-background-popover: light-dark(#FFFDF9, #19384E);
+  --color-background-muted: light-dark(#F0E7D6, #19384E);
+  --color-text-primary: light-dark(#123145, #F5EEDD);
+  --color-text-secondary: light-dark(#5B7486, #A9C1D0);
+  --color-text-disabled: light-dark(#93A6B3, #70899A);
+  --color-text-accent: light-dark(#16587B, #BBD6E7);
+  --color-border: light-dark(rgba(22, 88, 123, .16), rgba(245, 238, 221, .16));
+  --color-border-emphasized: light-dark(rgba(22, 88, 123, .32), rgba(245, 238, 221, .32));
+  --color-success: light-dark(#0D8626, #22C55E);
+  --color-success-muted: light-dark(rgba(13, 134, 38, .12), rgba(34, 197, 94, .16));
+  --color-error: light-dark(#AA071E, #FF8A6B);
+  --color-error-muted: light-dark(rgba(170, 7, 30, .1), rgba(255, 138, 107, .14));
+  --color-warning: light-dark(#E2A400, #FACC15);
+  --color-focus-ring: light-dark(#84B3CE, #BBD6E7);
+
+  /* Spacing — 4px base scale */
+  --spacing-0: 0px;
+  --spacing-0-5: 2px;
+  --spacing-1: 4px;
+  --spacing-1-5: 6px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-7: 28px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+
+  /* Shape — inner -> element -> container -> page */
+  --radius-none: 0px;
+  --radius-inner: 4px;
+  --radius-element: 8px;
+  --radius-container: 12px;
+  --radius-page: 28px;
+  --radius-chat: 28px;
+  --radius-full: 9999px;
+
+  /* Typography — geometric scale, self-hosted Antropik via fonts.css */
+  --font-family-body: "Antropik", Georgia, serif;
+  --font-family-heading: "Antropik Display", "Antropik", Georgia, serif;
+  --font-family-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-size-2xs: 10px;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 17px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 29px;
+  --font-size-3xl: 35px;
+  --font-size-4xl: 42px;
+  --line-height-body: 1.6;
+  --line-height-heading: 1.12;
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+
+  /* Elevation — use one level per surface */
+  --shadow-low: 0px 1px 1px light-dark(rgba(0, 0, 0, .1), rgba(0, 0, 0, .2)), 0px 2px 8px light-dark(rgba(0, 0, 0, .1), rgba(0, 0, 0, .2));
+  --shadow-med: 0px 1px 2px light-dark(rgba(0, 0, 0, .1), rgba(0, 0, 0, .2)), 0px 2px 12px light-dark(rgba(0, 0, 0, .1), rgba(0, 0, 0, .2));
+  --shadow-high: 0px 2px 2px light-dark(rgba(0, 0, 0, .1), rgba(0, 0, 0, .3)), 0px 8px 24px light-dark(rgba(0, 0, 0, .1), rgba(0, 0, 0, .3));
+  --shadow-inset-hover: inset 0px 0px 0px 2px light-dark(rgba(5, 54, 89, .15), rgba(223, 226, 229, .2));
+  --shadow-inset-selected: inset 0px 0px 0px 2px rgba(22, 88, 123, .5);
+
+  /* Frame budgets */
+  --frame-sidenav-width: 260px;
+  --frame-inspector-width: 380px;
+  --frame-header-height: 64px;
+}
+
+html.dark { color-scheme: dark; }

@@ -2,6 +2,8 @@
 
 Web pribadi (tanpa login) untuk bikin PRD & desain pakai AI lewat endpoint OpenAI-compatible (9Router / Agnes). Konten halaman disalin dari ngodingpakeai.com lalu di-rebrand ke **prmthplan**, dengan palet biru `#F5EEDD / #84B3CE / #16587B` dan font Antropik dari `font/antropik`. Modus chat bernama **Incerai** dengan logo gorilla kuning.
 
+Sistem desain mengikuti **Astryx** (`@astryxdesign/core`): token semantik (`assets/css/astryx-tokens.css`) untuk warna, spacing 4px, radius inner/element/container/page, typography scale, dan elevation. Dark mode memakai `light-dark()`, jadi tombol tema di header cukup mengganti `color-scheme`. Layout mengikuti prinsip frame-first (side nav 260px) dan data padat memakai baris/tabel, bukan kartu berulang. Proyek tetap static HTML agar bisa di-deploy ke GitHub Pages tanpa build React.
+
 ## Fitur
 - Composer **Plan** / **Desain** → call 9Router → hasil disimpan di `localStorage`, halaman `result.html?id=…`
 - Lampirkan file (`.md`, `.txt`, `.html`, `.svg`, gambar) dan template sebagai konteks

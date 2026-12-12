@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pelacakan Halaman — Incerai · PRMTH Plan</title>
+  <meta name="description" content="Bantu jalankan pelacakan halaman memakai sherlock dari terminal, lalu simpan hasilnya di sini.">
+  <meta name="theme-color" content="#16587B">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/common.js"></script>
+  <script defer src="assets/js/trace.js"></script>
+</head>
+<body class="trace-page">
+  <header id="site-header" class="site-header"></header>
+  <main>
+    <div class="container">
+      <section class="page-head">
+        <h1 data-i18n="trace.title">Pelacakan halaman</h1>
+        <p data-i18n="trace.sub">Sherlock jalan di terminal. Halaman ini bikin perintahnya, lalu menyimpan hasil yang kamu tempel kembali ke sini.</p>
+      </section>
+
+      <div class="trace-layout">
+        <section class="trace-panel" aria-labelledby="trace-new-title">
+          <div class="trace-panel-head">
+            <img src="assets/images/incerai-mark.png" alt="" aria-hidden="true">
+            <h2 id="trace-new-title" data-i18n="trace.new">Trace baru</h2>
+          </div>
+          <form id="trace-form" class="trace-form">
+            <div class="field">
+              <label for="trace-target" data-i18n="trace.target">Target (username / domain / URL)</label>
+              <input id="trace-target" required autocomplete="off" placeholder="contoh: primatha">
+            </div>
+            <div class="field">
+              <label for="trace-label" data-i18n="trace.label">Label kasus</label>
+              <input id="trace-label" autocomplete="off" placeholder="contoh: audit brand">
+            </div>
+            <div class="field">
+              <label for="trace-notes" data-i18n="trace.notes">Catatan</label>
+              <textarea id="trace-notes" rows="2" placeholder="Contoh: cek akun palsu di platform X"></textarea>
+            </div>
+            <fieldset class="trace-options">
+              <legend data-i18n="trace.options">Opsi</legend>
+              <label><input type="checkbox" id="opt-print" checked> <span data-i18n="trace.opt.print">Cetak semua hasil</span></label>
+              <label><input type="checkbox" id="opt-browser"> <span data-i18n="trace.opt.browser">Buka di browser</span></label>
+            </fieldset>
+            <button class="btn btn-primary" type="submit" data-i18n="trace.generate">Buat perintah</button>
+          </form>
+
+          <div class="trace-cmd" id="trace-cmd" hidden>
+            <div class="trace-cmd-head">
+              <span class="chat-side-label" data-i18n="trace.command">Perintah terminal</span>
+              <button class="btn" id="cmd-copy" data-i18n="trace.copy">Salin</button>
+            </div>
+            <code id="cmd-text"></code>
+            <p class="hint" data-i18n="trace.cmd.hint">Tempel perintah ini di terminal yang sudah punya sherlock.</p>
+          </div>
+        </section>
+
+        <section class="trace-panel" aria-labelledby="trace-result-title">
+          <div class="trace-panel-head">
+            <h2 id="trace-result-title" data-i18n="trace.results">Hasil pelacakan</h2>
+          </div>
+          <div id="trace-workspace"></div>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="trace-history-title">
+        <h2 id="trace-history-title" class="section-title" data-i18n="trace.history">Trace tersimpan</h2>
+        <div id="trace-list" class="grid" style="margin-top:20px"></div>
+      </section>
+    </div>
+  </main>
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

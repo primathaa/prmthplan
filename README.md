@@ -1,23 +1,29 @@
 # PRMTH Plan
 
-Web pribadi (tanpa login) untuk bikin PRD & desain pakai AI lewat **9Router** (endpoint OpenAI-compatible). Konten halaman disalin dari ngodingpakeai.com lalu di-rebrand ke **prmthplan**, dengan palet biru `#F5EEDD / #84B3CE / #16587B` dan font Antropik dari `font/antropik`.
+Web pribadi (tanpa login) untuk bikin PRD & desain pakai AI lewat endpoint OpenAI-compatible (9Router / Agnes). Konten halaman disalin dari ngodingpakeai.com lalu di-rebrand ke **prmthplan**, dengan palet biru `#F5EEDD / #84B3CE / #16587B` dan font Antropik dari `font/antropik`. Modus chat bernama **Incerai** dengan logo gorilla kuning.
 
 ## Fitur
 - Composer **Plan** / **Desain** → call 9Router → hasil disimpan di `localStorage`, halaman `result.html?id=…`
 - Lampirkan file (`.md`, `.txt`, `.html`, `.svg`, gambar) dan template sebagai konteks
 - "Sync codebase" (tempel kode/PRD lama) lewat tombol ⚙ / pengaturan AI
-- Halaman: beranda, jelajahi, AndalAI, template + detail, showcase, galeri, AI tools (semua gratis — tanpa halaman harga/coaching/konsultasi/bantuan)
+- Halaman: beranda, jelajahi, Incerai, Page Trace, template + detail, showcase, galeri, AI tools (semua gratis, tanpa halaman harga/coaching/konsultasi/bantuan)
 - Toggle bahasa **ID / EN** dan toggle **dark mode** di header
-- Mode Plan memakai alur kerja `@prompt-engineer`; mode Desain memakai panduan `@ui-ux-pro-max` + `@antislop-ui`
+- Mode Plan memakai alur kerja `@prompt-engineer`; mode Desain memakai panduan `@ui-ux-pro-max` + `@antislop-ui`; UI Incerai dan Page Trace mengikuti panduan yang sama
 - Contoh hasil bawaan: `result.html?id=603c03f19cec` dan `result.html?id=contoh-desain`
 - Template berbayar (Saas Template) & screenshot iconya sudah disalin ke `assets/images`
 
-## AndalAI (`andalai.html`)
-Clone dari andalai.id: chat multi-model dengan jawaban berdampingan.
-- Model diambil langsung dari `GET /v1/models` 9Router; default: `prmth_pro`, `prmth_plus`, `prmth_ultra` (bisa diganti lewat tombol **Pilih model**, maks. 3 model).
-- Satu pertanyaan dikirim paralel ke semua model terpilih lewat `/v1/chat/completions` (`stream:false`).
-- Riwayat chat, skill prompt (ringkas/terjemahkan/PRD/debug/kode), dan hapus riwayat tersimpan di browser.
-- Memakai kunci & Base URL yang sama dari `config.local.json` / tombol ⚙.
+## Incerai (`incerai.html`)
+Chat multi-model dengan jawaban berdampingan. Tampilan mengikuti ritme Gemini (sidebar + area percakapan + composer), tapi tetap memakai palet, font, dan alur PRMTH Plan. `andalai.html` sekarang hanya mengalihkan ke halaman ini.
+- Model diambil dari `GET /v1/models`; default 9Router: `prmth_pro`, `prmth_plus`, `prmth_ultra`; default Agnes: `agnes-3.0-flash`, `agnes-2.5-pro`, `agnes-2.5-flash`. Maks. 3 model aktif.
+- Satu pertanyaan dikirim paralel ke semua model terpilih lewat `/v1/chat/completions` (`stream:false`). Bisa retry per model kalau gagal.
+- Riwayat chat dikelompokkan per tanggal, skill prompt (ringkas/terjemahkan/PRD/debug/kode), dan hapus riwayat tersimpan di browser.
+- Koneksi diatur lewat panel **Providers** (tombol di header), bukan dialog lama.
+
+## Page Trace (`trace.html`)
+Pembantu pelacakan halaman memakai `sherlock` yang jalan di terminal.
+- Form target + opsi menghasilkan perintah `sherlock …` yang bisa disalin.
+- Output terminal ditempel ke halaman, diparse jadi tabel temuan (sumber, status, URL).
+- Trace tersimpan di browser. Tidak ada pemindaian langsung dari browser dan tidak ada data palsu.
 
 ## Menjalankan lokal
 ```sh
@@ -29,10 +35,11 @@ Buka `http://localhost:8080`.
 ## Mengatur 9Router
 Untuk pemakaian lokal, kunci & model sudah diisi di `config.local.json` (file ini **sengaja tidak masuk git / tidak di-deploy**). App membacanya otomatis saat halaman dibuka lewat `http.server`.
 
-Klik tombol **⚙** di header untuk mengubah/manual override:
-- **Base URL**: `http://localhost:20128/v1` (default, 9Router jalan lokal)
-- **API key**: kosongkan kalau 9Router lokal, isi kalau pakai tunnel/cloud
-- **Model**: misal `claude-sonnet-4-5`, `gpt-5`, `gemini-2.5-flash` (tersedia di 9Router-mu)
+Klik tombol **⚙** / **Providers** di header untuk membuka panel koneksi:
+- Pilih provider: **9Router** (`http://localhost:20128/v1`), **Agnes AI**, atau **Custom**
+- **API key**: kosongkan kalau 9Router lokal, isi kalau pakai Agnes/tunnel/cloud
+- **Model default** + daftar model dari `GET /v1/models`, centang sampai 3 model aktif untuk Incerai
+- **Test koneksi** menampilkan status: terhubung, `Login expired`, `Failed to fetch`, atau akses ditolak
 - Kunci & konteks hanya disimpan di browser perangkat ini (localStorage), tidak dikirim ke server lain.
 
 Saat di-deploy ke GitHub Pages, browser tidak bisa mengakses `localhost`, jadi isi Base URL dengan **tunnel / Cloudflare edge URL** 9Router-mu.

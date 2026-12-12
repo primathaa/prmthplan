@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Incerai — Ngobrol dengan banyak model AI · PRMTH Plan</title>
+  <meta name="description" content="Incerai: ngobrol dengan beberapa model AI sekaligus dan bandingkan jawabannya berdampingan.">
+  <meta name="theme-color" content="#16587B">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/common.js"></script>
+  <script defer src="assets/js/incerai.js"></script>
+</head>
+<body class="chat-page incerai-page is-empty">
+  <header id="site-header" class="site-header"></header>
+  <main>
+    <div class="chat-shell">
+      <aside class="chat-sidebar" id="chat-sidebar" aria-label="Incerai sidebar">
+        <div class="chat-side-top">
+          <a class="inc-brand" href="index.html">
+            <img src="assets/images/incerai-mark.png" alt="" aria-hidden="true">
+            <span data-i18n="chat.title">Incerai</span>
+          </a>
+          <button class="btn btn-primary" id="new-chat" style="width:100%" data-i18n="chat.new">Chat baru</button>
+          <div class="chat-side-label" data-i18n="chat.models">Model aktif</div>
+          <div id="model-bar" class="tags"></div>
+        </div>
+        <div class="chat-side-list">
+          <div class="chat-group"><span class="chat-side-label" data-i18n="chat.history">Riwayat</span></div>
+          <div id="chat-history"></div>
+        </div>
+        <div class="chat-side-foot">
+          <a class="link" href="trace.html" data-i18n="trace.nav">Pelacakan halaman</a>
+          <button class="link" id="clear-all" style="border:0;background:none;cursor:pointer;padding:0;font-size:13px;display:block;margin-top:8px" data-i18n="chat.deleteAll">Hapus semua riwayat</button>
+        </div>
+      </aside>
+
+      <div class="chat-main">
+        <div class="chat-topbar">
+          <button class="chat-icon-btn" id="chat-side-toggle" aria-label="Sidebar" title="Sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <img class="topbar-mark" src="assets/images/incerai-mark.png" alt="" aria-hidden="true">
+          <strong data-i18n="chat.title">Incerai</strong>
+          <span class="meta" id="top-models"></span>
+          <span class="grow"></span>
+          <button class="btn" id="providers-btn" data-i18n="providers.title">Providers</button>
+        </div>
+
+        <div class="chat-scroll" id="chat-scroll"></div>
+
+        <div class="chat-composer" id="chat-composer">
+          <div class="inner">
+            <label class="sr-only" for="skill-select" data-i18n="chat.skills">Skill</label>
+            <select id="skill-select" aria-label="Skill"></select>
+            <label class="sr-only" for="chat-input" data-i18n="chat.ask">Tanya sesuatu…</label>
+            <textarea id="chat-input" rows="1" data-i18n-ph="chat.ask" placeholder="Tanya sesuatu…" aria-label="Pesan"></textarea>
+            <button class="send" id="chat-send" aria-label="Kirim" title="Kirim">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+            </button>
+          </div>
+          <p class="chat-footnote" data-i18n="chat.modelHint">Pilih 1–3 model untuk dibandingkan berdampingan.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
